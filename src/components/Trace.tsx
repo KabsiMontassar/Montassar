@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Content, Lang } from "@/content";
-import { lead } from "@/content";
+import { lead, requestTo } from "@/content";
 import { leave, placeLeft } from "./Back";
 import Card from "./Card";
 import { glide } from "./glide";
@@ -322,7 +322,7 @@ export default function Trace({ t, lang }: { t: Content; lang: Lang }) {
               <div className={css.intro}>
                 <p className={css.role}>{hero.role}</p>
                 <p>{hero.intro}</p>
-                <a href="#client" onClick={(e) => glide(e, 3.2)}>{hero.send}</a>
+                <a href={requestTo(t)}>{hero.send}</a>
                 <p ref={time} className={`mono ${css.time}`} />
               </div>
             </div>
