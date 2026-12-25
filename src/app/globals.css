@@ -28,6 +28,8 @@ body {
   font-family: var(--font-clash), sans-serif;
   color: var(--ink);
   line-height: 1.4;
+  -webkit-user-select: none;
+  user-select: none;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -46,6 +48,14 @@ img {
 ul,
 ol {
   list-style: none;
+}
+
+/* What the visitor typed, and what the tools answer, can still be copied */
+input,
+textarea,
+[data-select] {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 a {

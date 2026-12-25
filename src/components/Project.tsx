@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Content, Lang } from "@/content";
 import { lead } from "@/content";
 import { projects, slugs, type Slug } from "@/projects";
+import Back from "./Back";
 import Drawing from "./Drawing";
 import css from "./project.module.css";
 import sub from "./toolbox.module.css";
@@ -16,7 +17,7 @@ export default function Project({ t, lang, slug }: { t: Content; lang: Lang; slu
   return (
     <main className={sub.page}>
       <nav>
-        <Link href={root(lang) || "/"}>← {t.toolbox.home}</Link>
+        <Back href={root(lang) || "/"}>{t.toolbox.home}</Back>
         <Link href={`${root(other)}/projects/${slug}`} hrefLang={other} lang={other} aria-label={other === "fr" ? "Français" : "English"}>
           {other.toUpperCase()}
         </Link>
