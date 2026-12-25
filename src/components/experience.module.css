@@ -1,0 +1,132 @@
+.experience {
+  margin-top: clamp(5rem, 9vw, 10rem);
+  padding: clamp(5rem, 8vw, 9rem) var(--edge);
+  background: var(--sand);
+}
+.experience :global(.line-mask) {
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+.heading {
+  font-size: clamp(2.75rem, 7vw, 8rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.chart {
+  --text: 24rem;
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+.axis {
+  position: relative;
+  height: 2rem;
+  margin-left: var(--text);
+}
+.axis span {
+  position: absolute;
+}
+.chart li {
+  display: grid;
+  grid-template-columns: var(--text) 1fr;
+  padding: 1.5rem 0;
+  border-top: 1.5px solid var(--ink);
+}
+.chart h3 {
+  font-size: clamp(1.5rem, 2.2vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.chart .lane {
+  position: relative;
+}
+.lane span {
+  display: block;
+  width: calc((var(--to) - var(--from)) * 100%);
+  height: 1.25rem;
+  margin: 0.5rem 0 0 calc(var(--from) * 100%);
+  border-radius: 0.375rem;
+  background: var(--ink);
+}
+.lane .current {
+  background: var(--signal);
+}
+.lane p {
+  max-width: 34rem;
+  margin: 1.25rem 0 0 auto;
+}
+
+.awards {
+  padding: clamp(2.5rem, 5vw, 5rem) 0;
+  border-top: 1.5px solid var(--ink);
+}
+.awards ul {
+  margin-top: 1.5rem;
+}
+.awards li {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  padding: 1.25rem 0;
+}
+.awards li + li {
+  border-top: 1.5px solid var(--ink);
+}
+.result {
+  font-size: clamp(2.25rem, 4.4vw, 5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem clamp(2rem, 5vw, 6rem);
+  padding-top: clamp(2.5rem, 5vw, 5rem);
+  border-top: 1.5px solid var(--ink);
+}
+.experience strong {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.facts li {
+  margin-top: 1.25rem;
+}
+.facts a {
+  display: inline-block;
+  margin-top: 1.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.toolkit {
+  max-width: 60rem;
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+  font-size: clamp(1.25rem, 1.8vw, 2rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.toolkit span {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 1023px) {
+  .chart {
+    --text: 17rem;
+  }
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 767px) {
+  .chart {
+    --text: 0rem;
+  }
+  .chart li,
+  .awards li {
+    grid-template-columns: 1fr;
+  }
+}

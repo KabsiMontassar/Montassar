@@ -1,0 +1,229 @@
+.wrap {
+  padding: clamp(5rem, 9vw, 10rem) var(--edge) 0;
+}
+.heading {
+  font-size: clamp(2.75rem, 7vw, 8rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Room for the tails of g and y inside the line masks */
+.wrap :global(.line-mask),
+.contact :global(.line-mask) {
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+/* Index: the blue line underlines the row you point at, the others step back */
+.index {
+  margin-top: 1.5rem;
+  border-top: 1.5px solid var(--ink);
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr auto;
+  align-items: center;
+  gap: 1rem 3rem;
+  padding: clamp(1.25rem, 2.4vw, 2.5rem) 0;
+  border-bottom: 1.5px solid var(--ink);
+  transition: opacity 0.3s var(--settle);
+}
+.index a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--travel);
+}
+.index a:is(:hover, :focus-visible)::after {
+  transform: none;
+}
+.index:has(a:hover) .row:not(:hover) {
+  opacity: 0.35;
+}
+.name {
+  font-size: clamp(2.5rem, 6.4vw, 7.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: transform 0.45s var(--arrive);
+}
+.arrow {
+  font-size: 2rem;
+  transition: transform 0.45s var(--arrive);
+}
+.index a:is(:hover, :focus-visible) .name {
+  transform: translateX(1.5rem);
+}
+.index a:is(:hover, :focus-visible) .arrow {
+  transform: translate(4px, -4px);
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem clamp(2rem, 5vw, 6rem);
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+.services h3 {
+  max-width: 11em;
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 2.2vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.services p {
+  max-width: 26rem;
+  font-size: 1.125rem;
+}
+
+.about {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 3vw;
+  align-items: end;
+  overflow-x: clip;
+  padding: clamp(7rem, 13vw, 15rem) 0 0 var(--edge);
+}
+.about > div:first-child {
+  align-self: start;
+  padding-bottom: 6rem;
+}
+.lit {
+  margin-top: 1.5rem;
+  font-size: clamp(1.75rem, 3.3vw, 4rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+}
+.small {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: clamp(2.5rem, 4vw, 5rem);
+}
+.portrait {
+  position: relative;
+}
+
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100svh;
+  padding: clamp(6rem, 10vw, 11rem) var(--edge) 2rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.about:focus,
+.contact:focus {
+  outline: none;
+}
+.ending {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.ending path {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+}
+.ask {
+  margin-top: 1rem;
+  font-size: clamp(1.25rem, 2vw, 2rem);
+}
+.contact h2 {
+  max-width: 9em;
+  margin-top: 0.5rem;
+  font-size: clamp(3rem, 9.6vw, 12rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+.mail {
+  margin-top: clamp(3rem, 6vw, 6rem);
+  font-size: clamp(1.25rem, 5.4vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.links {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+.links > * {
+  padding: 0.8rem 1.4rem;
+  border: 1.5px solid currentColor;
+  border-radius: 99rem;
+  font-weight: 500;
+  transition: background 0.3s var(--settle), color 0.3s var(--settle);
+}
+.links > :is(:hover, :focus-visible) {
+  background: var(--paper);
+  color: var(--ink);
+}
+.contact footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 5rem;
+}
+.contact footer a {
+  flex: none;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+@media (max-width: 767px) {
+  .row {
+    grid-template-columns: 1fr auto;
+  }
+  .name {
+    font-size: min(2.5rem, 11vw);
+  }
+  .row span:nth-child(2) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .services {
+    grid-template-columns: 1fr;
+  }
+  .about {
+    grid-template-columns: 1fr;
+  }
+  .about > div:first-child {
+    padding: 0 var(--edge) 1rem 0;
+  }
+  .small {
+    grid-template-columns: 1fr;
+  }
+  .contact h2 {
+    font-size: 13.5vw;
+  }
+  .mail {
+    font-size: 6.5vw;
+  }
+  .portrait {
+    width: 92%;
+    margin-left: auto;
+  }
+}

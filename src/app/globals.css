@@ -1,0 +1,139 @@
+:root {
+  --paper: #f4f0e8;
+  --sand: #ddd5c6;
+  --sage: #c6d0b0;
+  --ink: #14130f;
+  /* The line. Nothing else is blue, except what the line touches */
+  --signal: #2b5cf0;
+  --edge: clamp(1.25rem, 4vw, 4rem);
+  --travel: cubic-bezier(0.645, 0, 0, 1);
+  --arrive: cubic-bezier(0.16, 1, 0.3, 1);
+  --settle: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-clash), sans-serif;
+  color: var(--ink);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.mono {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* White in difference mode reads dark on paper and light on ink */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  padding: 1.5rem var(--edge);
+  color: #fff;
+  font-weight: 500;
+  mix-blend-mode: difference;
+  transition: transform 0.45s var(--arrive);
+}
+.header.hidden {
+  transform: translateY(-100%);
+}
+.header.solid {
+  background: var(--paper);
+  color: var(--ink);
+  mix-blend-mode: normal;
+}
+.header.solid.dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+.header .name {
+  margin-right: auto;
+  font-weight: 600;
+  visibility: hidden;
+}
+.header.named .name {
+  visibility: visible;
+}
+.header nav {
+  display: flex;
+  gap: inherit;
+}
+.header a {
+  background: linear-gradient(currentColor, currentColor) left 100% / 0 2px no-repeat;
+  transition: background-size 0.3s var(--settle);
+}
+.header a:is(:hover, :focus-visible) {
+  background-size: 100% 2px;
+}
+@media (max-width: 500px) {
+  .header .name {
+    display: none;
+  }
+}

@@ -1,0 +1,21 @@
+.portrait img {
+  width: 100%;
+}
+.portrait svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.portrait path {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.portrait [data-t="glasses"] {
+  stroke-width: 7;
+}
+.portrait [pathLength] {
+  stroke-dasharray: 1 1;
+}

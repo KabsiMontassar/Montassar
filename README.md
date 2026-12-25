@@ -1,93 +1,20 @@
-# Modern Portfolio Website
+# Kebsi Montassar: portfolio
 
-A responsive and dynamic portfolio website built with React, showcasing professional experience, projects, and skills with a modern UI/UX design.
+Live at https://kabsimontassar.github.io/Montassar/ (English) and `/fr/` (French).
 
-## 🌟 Features
+Next.js static export, TypeScript and GSAP.
 
-- 🎨 Light/Dark mode support
-- 🌍 Multilingual support (English/French)
-- ⚡ Fast and responsive design
-- 🎭 Smooth animations and transitions
-- 📱 Mobile-first approach
-- 🔍 SEO friendly
-- 🖼️ Dynamic image galleries
-- 🎯 Interactive UI components
-
-## 🛠️ Tech Stack
-
-- React + Vite
-- Chakra UI
-- i18next
-- Framer Motion
-- React Router
-- Emotion
-- React Icons
-
-## 🚀 Quick Start
-
-1. Clone the repository
-```bash
-git clone https://github.com/KabsiMontassar/portfolio
-cd portfolio
-```
-
-2. Install dependencies
 ```bash
 npm install
+npm run dev    # http://localhost:3000
+npm run build  # writes the static site to out/
+npm test       # checks the Toolbox logic
 ```
 
-3. Start the development server
-```bash
-npm run dev
-```
-
-## 📂 Project Structure
-
-```
-src/
-├── components/         # Reusable UI components
-├── data/              # Static data and content
-├── i18n/              # Internationalization configs
-├── pages/             # Page components
-├── utils/             # Utility functions
-└── assets/            # Static assets (images, etc.)
-```
-
-## 🌈 Key Components
-
-- **Home**: Dynamic landing page with personal introduction
-- **About**: Detailed professional background and skills
-- **Experience**: Timeline of work history and events
-- **Projects**: Showcase of technical projects
-- **Contact**: Contact form and social links
-
-## 🌍 Internationalization
-
-The website supports multiple languages using i18next:
-- 🇺🇸 English (default)
-- 🇫🇷 French
-
-## 🎨 Theming
-
-Built with Chakra UI for consistent theming and dark mode support:
-- Customizable color schemes
-- Responsive design system
-- Accessible components
-
-## 📱 Responsive Design
-
-- Mobile-first approach
-- Tablet & desktop optimized
-- Fluid transitions between breakpoints
-
-
-
-## 📄 License
-
-MIT License - feel free to use this project for your own portfolio!
-
-## 👤 Author
-
-Kebsi Montassar
-- LinkedIn: [Kebsi Montassar](https://www.linkedin.com/in/montassarkabsi/)
-- GitHub: [KabsiMontassar](https://github.com/KabsiMontassar)
+- Text and projects, in both languages: `src/content.ts`
+- The scroll story (portrait, line, scenes, project cards): `src/components/Trace.tsx`
+- Everything after it: `src/components/Below.tsx`, with the career chart in `Experience.tsx`
+- The `/toolbox/` page: `src/components/Toolbox.tsx`, its logic in `src/tools.ts`
+- Colours and curves: `src/app/globals.css`
+- Deploy: every push to `main` runs `.github/workflows/deploy.yml`, which publishes `out/` to GitHub Pages.
+  The repository's Pages source must be set to **GitHub Actions**.
