@@ -84,7 +84,7 @@ const en = {
       cyber: ["Software Engineer", ""],
       mood: ["Full Stack Developer", ""],
       esprit: ["Full Stack Developer", ""],
-      fidness: ["Web Developer", ""],
+      fidness: ["Full Stack Developer", ""],
     },
     hackathons: "Hackathons and awards",
     awards: [
@@ -234,7 +234,7 @@ const fr: Content = {
       cyber: ["Ingénieur logiciel", ""],
       mood: ["Développeur Full Stack", ""],
       esprit: ["Développeur Full Stack", ""],
-      fidness: ["Développeur web", ""],
+      fidness: ["Développeur Full Stack", ""],
     },
     hackathons: "Hackathons et prix",
     awards: [
