@@ -1,6 +1,5 @@
-import Home from "@/components/Home";
-import { content } from "@/content";
+import { Home } from "@/app/shell";
 
 export default function Page() {
-  return <Home t={content.en} />;
+  return <Home lang="en" />;
 }

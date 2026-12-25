@@ -1,0 +1,505 @@
+.trace {
+  /* What a phone's toolbar covers: the stage reaches under it, the text does not */
+  --spare: calc(100lvh - 100svh);
+  --card-top: 9rem;
+  --card-bottom: calc(3rem + var(--spare));
+  --card-width: calc(76vw - var(--edge));
+  position: relative;
+}
+.marker {
+  position: absolute;
+  left: 0;
+}
+.skip {
+  position: absolute;
+  z-index: 60;
+  top: 1rem;
+  left: var(--edge);
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* Without JavaScript or with reduced motion: normal sections, line already drawn */
+.world {
+  position: relative;
+}
+.hero,
+.scene,
+.project {
+  position: relative;
+  min-height: 100svh;
+  padding: var(--edge);
+}
+.hero {
+  padding-top: 5.5rem;
+}
+.scene:focus,
+.project:focus {
+  outline: none;
+}
+.dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+.sand {
+  background: var(--sand);
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.lines path {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ticks {
+  display: none;
+}
+
+/* The full height is there before the script runs, or a reload would come back to the wrong place */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 600px) {
+  .trace {
+    height: 960svh;
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 767px) and (min-height: 500px) {
+  .trace {
+    height: 800svh;
+  }
+}
+.live {
+  height: 960svh;
+}
+.live .stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: clip;
+}
+.live .front {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: clip;
+  background: var(--paper);
+}
+.live .world {
+  display: flex;
+  width: 600%;
+  height: 100%;
+  will-change: transform;
+}
+.live .world > :not(svg) {
+  width: calc(100% / 6);
+  height: 100%;
+}
+
+.live :is(.hero, .scene) {
+  padding-bottom: calc(var(--edge) + var(--spare));
+}
+
+/* Hero */
+.hero h1 {
+  font-size: clamp(3rem, min(6.8vw, 16svh), 9.6rem);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+.hero h1 > span {
+  display: block;
+  width: fit-content;
+  overflow: clip;
+  /* Room for the letters' overshoot inside the mask */
+  padding: 0.05em 0.06em 0.05em 0;
+  margin: -0.05em 0;
+}
+.hero h1 > span > span {
+  display: block;
+  animation: rise 0.9s var(--arrive) backwards;
+}
+.hero h1 > span + span > span {
+  animation-delay: 0.08s;
+}
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+.portrait {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  /* 48vw: any wider and the first keyword touches the name */
+  width: min(48vw, 80svh);
+}
+.portrait [data-t="strokes"] {
+  animation: draw 1.5s 0.25s var(--travel) backwards;
+}
+.portrait [data-t="lead"] {
+  animation: journey 0.76s 1s linear backwards;
+}
+.portrait [data-t="outline"] {
+  animation: journey 1.04s 1.76s linear backwards;
+}
+.portrait [data-t="glasses"] {
+  animation: line 0.7s 2.6s var(--travel) backwards;
+}
+/* The script moves these two on from 2, so they arrive from 3: one full dash and gap further back */
+@keyframes journey {
+  /* Hidden until it moves: a round cap shows as a dot even on nothing */
+  from {
+    stroke-dashoffset: 3;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 2;
+  }
+}
+/* Same slant as the strokes, so the portrait appears line by line */
+@keyframes draw {
+  from {
+    clip-path: polygon(-80% -10%, 110% -10%, 110% -10%, -80% -10%);
+  }
+  to {
+    clip-path: polygon(-80% -10%, 110% -10%, 110% 105%, -80% 220%);
+  }
+}
+@keyframes line {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.intro {
+  position: absolute;
+  bottom: calc(var(--edge) + var(--spare));
+  left: var(--edge);
+  max-width: min(24rem, 36vw);
+  animation: appear 0.8s 0.5s var(--arrive) backwards;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+.role {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.intro a {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 1rem 1.75rem;
+  border-radius: 99rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
+  transition: background 0.3s var(--settle);
+}
+.intro a:is(:hover, :focus-visible) {
+  background: var(--signal);
+}
+.time {
+  width: fit-content;
+  min-height: 1.4em;
+  margin-top: 1rem;
+}
+
+/* Scenes */
+.scene {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  align-items: center;
+  gap: 6vw;
+}
+.scene h2 {
+  width: fit-content;
+  max-width: 8em;
+  margin-top: 1rem;
+  font-size: clamp(2.5rem, 5vw, 6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.live .scene :is(li, p, strong)[data-stop] {
+  opacity: 0.28;
+  transition: opacity 0.3s var(--settle);
+}
+.live .scene :is(li, p, strong).on {
+  opacity: 1;
+}
+.browser p,
+.browser li,
+.steps strong,
+.cloud li {
+  width: fit-content;
+}
+.browser {
+  padding: 1.75rem clamp(1.5rem, 4vw, 4rem) 4rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 1.25rem;
+}
+.browser p {
+  font-size: 1.125rem;
+}
+.browser ul,
+.cloud {
+  display: grid;
+  gap: 1.75rem;
+  font-size: clamp(2rem, min(4.4vw, 8.5svh), 5rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.browser ul {
+  margin-top: 3rem;
+}
+.browser li:nth-child(even),
+.cloud li:nth-child(even) {
+  justify-self: end;
+}
+.steps {
+  display: grid;
+  gap: 3.5rem;
+}
+.steps li:nth-child(2) {
+  margin-left: 16%;
+}
+.steps li:nth-child(3) {
+  margin-left: 32%;
+}
+.steps strong {
+  display: block;
+  font-size: clamp(2.25rem, 5.4vw, 6rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+/* The line draws the rules of the table */
+.table {
+  margin-right: 4vw;
+  font-size: clamp(2rem, min(4.6vw, 9svh), 5rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.table li {
+  padding-top: 0.42em;
+}
+.cloud {
+  gap: 2rem;
+}
+.cloud li {
+  display: flex;
+  gap: 0.7em;
+}
+
+.ticks a {
+  opacity: 0.75;
+  transition: opacity 0.3s var(--settle);
+}
+.ticks a:is(.on, :hover, :focus-visible) {
+  opacity: 1;
+}
+.ticks .on {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+@media (min-width: 768px) {
+  .live .ticks {
+    position: absolute;
+    z-index: 2;
+    bottom: calc(2rem + var(--spare));
+    left: var(--edge);
+    display: flex;
+    gap: 2rem;
+    color: #fff;
+    mix-blend-mode: difference;
+    transition: opacity 0.3s var(--settle);
+  }
+}
+
+/* The last scene fills the screen, then shrinks into the first card of the row */
+.project,
+.slot {
+  padding: 0;
+}
+.project {
+  display: grid;
+}
+.live .inner {
+  position: absolute;
+  top: var(--card-top);
+  bottom: var(--card-bottom);
+  left: var(--edge);
+  width: var(--card-width);
+}
+.title {
+  display: none;
+}
+.live .title {
+  display: block;
+  position: absolute;
+  top: calc(var(--card-top) - 4.75rem);
+  left: var(--edge);
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.live .behind {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+}
+.live .track {
+  position: absolute;
+  inset: var(--card-top) var(--edge) var(--card-bottom);
+  display: flex;
+  gap: 1.5rem;
+}
+.live .slot {
+  flex: 0 0 var(--card-width);
+  border-radius: 28px;
+}
+.slot:not(article) {
+  min-height: 0;
+}
+article.slot {
+  min-height: 70svh;
+  display: grid;
+}
+.live article.slot {
+  min-height: 0;
+}
+.slot:nth-child(2) {
+  background: var(--sand);
+}
+.slot:nth-child(3) {
+  --line: var(--paper);
+  background: var(--signal);
+  color: var(--paper);
+}
+.slot:nth-child(4) {
+  background: var(--sage);
+}
+
+@media (max-width: 767px) {
+  .trace {
+    --card-top: 8.5rem;
+    --card-bottom: calc(3rem + var(--spare));
+    --card-width: calc(100vw - var(--edge) - 3.5rem);
+  }
+  .live {
+    height: 800svh;
+  }
+  .live .world {
+    display: block;
+    width: 100%;
+    height: 600%;
+  }
+  .live .world > :not(svg) {
+    width: 100%;
+    height: calc(100% / 6);
+    min-height: 0;
+  }
+  .hero {
+    padding-top: 4.5rem;
+  }
+  .hero h1 {
+    font-size: 12.5vw;
+  }
+  .portrait {
+    width: min(88vw, 42svh);
+  }
+  .intro {
+    position: static;
+    max-width: 24rem;
+    margin-top: 1rem;
+  }
+  .role {
+    font-size: 1.25rem;
+  }
+  .intro a {
+    margin-top: 1rem;
+  }
+  .scene {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 2.5rem;
+  }
+  .steps {
+    gap: 2.25rem;
+  }
+  .steps li:nth-child(n) {
+    margin-left: 0;
+  }
+  .steps li:nth-child(even) {
+    justify-self: end;
+  }
+  .table {
+    margin-right: 0;
+  }
+  .browser ul {
+    font-size: 2rem;
+  }
+  .cloud {
+    gap: 1.6rem;
+    font-size: clamp(1.6rem, 7.6vw, 2.5rem);
+  }
+}
+
+/* Upright tablets */
+@media (min-width: 768px) and (orientation: portrait) {
+  .portrait {
+    width: min(80vw, 52svh);
+  }
+  .intro {
+    position: static;
+    max-width: 24rem;
+    margin-top: 2rem;
+  }
+}
+
+/* Too short for the full layout: smaller portrait, or a hero that grows */
+@media (max-width: 767px) and (min-height: 500px) and (max-height: 699px) {
+  .portrait {
+    width: 31svh;
+  }
+  .time {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-height: 599px) {
+  .intro {
+    position: static;
+    margin-top: 1rem;
+  }
+}
+@media (max-width: 767px) and (max-height: 499px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+  }
+  .portrait {
+    position: relative;
+    order: 1;
+    align-self: flex-end;
+    margin: 1.5rem calc(-1 * var(--edge)) calc(-1 * var(--edge)) 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero :is(span, .intro, .portrait [data-t]) {
+    animation: none;
+  }
+}

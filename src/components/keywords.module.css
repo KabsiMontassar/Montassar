@@ -1,0 +1,52 @@
+.words text {
+  fill: var(--ink);
+  font: 500 38px ui-monospace, Menlo, Consolas, monospace;
+}
+.words .big {
+  font-size: 50px;
+}
+.words .small {
+  font-size: 30px;
+}
+.words .ok {
+  fill: var(--signal);
+  font-weight: 700;
+}
+.words g path {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.words g .signal {
+  stroke: var(--signal);
+  stroke-width: 6;
+}
+.words .narrow {
+  display: none;
+}
+.words g {
+  animation: word 0.5s calc(1s + var(--at) * 1.8s) var(--settle) backwards;
+}
+@keyframes word {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 767px) {
+  .words .wide {
+    display: none;
+  }
+  .words .narrow {
+    display: inline;
+  }
+}
+/* The portrait is too small there for words anyone could read */
+@media (max-width: 767px) and (max-height: 699px) {
+  .words {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .words g {
+    animation: none;
+  }
+}

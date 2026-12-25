@@ -1,4 +1,4 @@
-import Shell, { metadataFor } from "@/app/shell";
+import { Shell, metadataFor } from "@/app/shell";
 
 export const metadata = metadataFor("en");
 
