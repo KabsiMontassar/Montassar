@@ -61,6 +61,12 @@ button {
   cursor: pointer;
 }
 
+/* Cursor.tsx draws the pointer */
+.pointing,
+.pointing * {
+  cursor: none;
+}
+
 ::selection {
   background: var(--signal);
   color: var(--paper);

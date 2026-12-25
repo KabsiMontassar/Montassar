@@ -65,6 +65,9 @@
   transition: transform 0.3s var(--settle);
 }
 .card a:is(:hover, :focus-visible) span {
+  transform: translateX(4px);
+}
+.card a[target]:is(:hover, :focus-visible) span {
   transform: translate(4px, -4px);
 }
 @media (min-width: 768px) and (orientation: portrait) {
