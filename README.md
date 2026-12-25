@@ -6,7 +6,7 @@ Next.js static export, TypeScript, Motion and Lenis.
 
 ```bash
 npm install
-npm run dev    # http://localhost:3000/Montassar
+npm run dev    # http://localhost:3000
 npm run build  # writes the static site to out/
 ```
 
