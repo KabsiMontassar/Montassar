@@ -11,7 +11,6 @@ const words: [selector: string, en: string, fr: string][] = [
   ["[hreflang]", "Switch", "Changer"],
   ["[href^='mailto:']", "Write", "Écrire"],
   ["[target='_blank']", "Visit", "Visiter"],
-  ["[href='#client']", "Send", "Envoyer"],
   ["[href^='#']", "Go", "Aller"],
   ["[href*='/projects/'], [href*='/toolbox']", "Open", "Ouvrir"],
   ["[data-copy]", "Copy", "Copier"],

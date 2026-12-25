@@ -340,3 +340,7 @@ export const certifications = [
 export const credly = "https://www.credly.com/users/montassar-kebsi";
 export const schools = ["ESPRIT, 2023–2026", "Faculté des Sciences de Tunis, 2020–2023"];
 export const toolkit = "Python, Java, PHP, C#, Symfony, Express, Socket.IO, WebRTC, Supabase, K3s, AWS, Prometheus, Loki, Grafana, Tempo, MinIO";
+
+/** An email to me, with the message already started. */
+export const requestTo = (t: Content) =>
+  `mailto:${email}?subject=${encodeURIComponent(t.contact.request[0])}&body=${encodeURIComponent(t.contact.request[1].replaceAll("\n", "\r\n"))}`;

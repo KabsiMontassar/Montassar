@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import type { Content, Lang } from "@/content";
-import { email, github, linkedin, more } from "@/content";
+import { email, github, linkedin, more, requestTo } from "@/content";
 import CopyEmail from "./CopyEmail";
 import Experience from "./Experience";
 import { glide } from "./glide";
@@ -164,8 +164,7 @@ export default function Below({ t, lang }: { t: Content; lang: Lang }) {
         <h2 data-rise>{t.contact.title}</h2>
         <a ref={mail} className={css.mail} href={`mailto:${email}`}>{email}</a>
         <div className={css.links}>
-          {/* The request of the first screen, for real this time */}
-          <a className={css.send} href={`mailto:${email}?subject=${encodeURIComponent(t.contact.request[0])}&body=${encodeURIComponent(t.contact.request[1].replaceAll("\n", "\r\n"))}`}>{t.hero.send}</a>
+          <a className={css.send} href={requestTo(t)}>{t.hero.send}</a>
           {/* Relative to the page, so that it works under any base path */}
           <a href={t.contact.cv[1]} download>{t.contact.cv[0]}</a>
           <CopyEmail label={t.contact.copy} copied={t.contact.copied} />
