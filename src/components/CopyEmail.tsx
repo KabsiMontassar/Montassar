@@ -15,7 +15,7 @@ export default function CopyEmail({ label, copied }: { label: string; copied: st
     setTimeout(() => setDone(false), 2000);
   };
   return (
-    <button type="button" onClick={copy}>
+    <button type="button" data-copy onClick={copy}>
       <span role="status">{done ? copied : label}</span>
     </button>
   );

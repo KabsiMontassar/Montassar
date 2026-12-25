@@ -1,3 +1,5 @@
+import type { Slug } from "./projects";
+
 export type Lang = "en" | "fr";
 
 export const email = "kebsimontassar@gmail.com";
@@ -48,11 +50,25 @@ const en = {
     of: "of",
     view: "View project",
     toolbox: "/toolbox",
+    code: "Code on GitHub",
+    page: {
+      role: "My role",
+      solo: "Personal project: I designed and built it on my own.",
+      date: "Date",
+      stack: "Built with",
+      problem: "The problem",
+      path: "How it works",
+      decision: "A difficult decision",
+      shots: "On screen",
+      result: "The result",
+      next: "What comes next",
+      other: "Next project",
+    },
     descriptions: {
       Toolbox: "Small security and networking tools that run in your browser. Try them here.",
-      Verdeseeds: "Drag-and-drop website builder with AI-powered design suggestions for farmers and agricultural businesses.",
+      Verdeseeds: "ESPRIT project: a drag-and-drop website builder with AI-powered design suggestions for farmers and agricultural businesses.",
       Valero: "A Discord-like application for easy meetings, seamless voice chat and instant messaging.",
-      FileFlow: "Intelligent file processing pipeline supporting 100+ file formats with automated processing.",
+      FileFlow: "File processing pipeline that reads documents, images and videos in the background, right after upload.",
       InsightFlow: "Observability platform with a dashboard that brings logs, metrics and traces together.",
       SecureFlow: "End-to-end security for microservices: authentication, authorization and secrets management.",
       PhytoScan: "Plant health monitoring made easy: AI scans that detect diseases and pests.",
@@ -64,7 +80,7 @@ const en = {
     now: "now",
     intern: "Internship",
     jobs: {
-      drag: ["Software Engineer", "Joined as an intern, hired full-time in August 2026. Production web applications across the full stack, with Next.js, Node.js and PostgreSQL. AI features such as document drafting and OCR. Pipelines in Jenkins, deployed on K3s with monitoring."],
+      drag: ["Software Engineer", "Joined as an intern, hired full-time in August 2026. For my final-year project, I designed and built a business management platform: clients, quotes, invoices and contracts in one place, with AI that drafts documents and reads scanned ones, and electronic invoices that follow the European standard EN 16931. I now work on several production web applications with Next.js, Node.js and PostgreSQL, from new features to Jenkins pipelines and deployment on K3s with monitoring."],
       cyber: ["Software Engineer", ""],
       mood: ["Full Stack Developer", ""],
       esprit: ["Full Stack Developer", ""],
@@ -83,7 +99,7 @@ const en = {
     allBadges: "All my badges on Credly",
     education: "Education",
     languages: "Languages",
-    spoken: [["Arabic", "Native"], ["English", "Fluent (B2)"], ["French", "B2"]],
+    spoken: [["Arabic", "Native"], ["English", "Fluent"], ["French", "B2"]],
     degrees: ["Engineering degree", "Bachelor’s degree, Computer Engineering"],
     toolkit: "I also work with",
   },
@@ -132,6 +148,7 @@ const en = {
     title: "Let’s build it together!",
     copy: "Copy email address",
     copied: "Copied!",
+    cv: ["Download CV", "cv/Kebsi-Montassar-CV.pdf"],
     thanks: "Thanks for visiting! Let’s stay connected.",
     top: "Back to top",
   },
@@ -183,11 +200,25 @@ const fr: Content = {
     of: "sur",
     view: "Voir le projet",
     toolbox: "/fr/toolbox",
+    code: "Code sur GitHub",
+    page: {
+      role: "Mon rôle",
+      solo: "Projet personnel\u00a0: je l’ai conçu et réalisé seul.",
+      date: "Date",
+      stack: "Outils",
+      problem: "Le problème",
+      path: "Comment ça marche",
+      decision: "Une décision difficile",
+      shots: "À l’écran",
+      result: "Le résultat",
+      next: "La suite",
+      other: "Projet suivant",
+    },
     descriptions: {
       Toolbox: "De petits outils de sécurité et de réseau qui tournent dans votre navigateur. Essayez-les ici.",
-      Verdeseeds: "Créateur de sites web en glisser-déposer, avec des suggestions de design par IA pour les agriculteurs et les entreprises agricoles.",
+      Verdeseeds: "Projet ESPRIT\u00a0: un créateur de sites web en glisser-déposer, avec des suggestions de design par IA pour les agriculteurs et les entreprises agricoles.",
       Valero: "Une application de type Discord pour des réunions faciles, le chat vocal et la messagerie instantanée.",
-      FileFlow: "Pipeline intelligent de traitement de fichiers, avec plus de 100 formats pris en charge et un traitement automatisé.",
+      FileFlow: "Pipeline de traitement de fichiers qui lit documents, images et vidéos en arrière-plan, juste après l’envoi.",
       InsightFlow: "Plateforme d’observabilité avec un tableau de bord qui réunit logs, métriques et traces.",
       SecureFlow: "Sécurité de bout en bout pour les microservices\u00a0: authentification, autorisation et gestion des secrets.",
       PhytoScan: "Le suivi de la santé des plantes simplifié\u00a0: des scans par IA qui détectent maladies et ravageurs.",
@@ -199,7 +230,7 @@ const fr: Content = {
     now: "aujourd’hui",
     intern: "Stage",
     jobs: {
-      drag: ["Ingénieur logiciel", "Arrivé en stage, embauché à temps plein en août 2026. Applications web en production sur toute la stack, avec Next.js, Node.js et PostgreSQL. Fonctionnalités d’IA comme la rédaction de documents et l’OCR. Pipelines Jenkins, déploiement sur K3s avec supervision."],
+      drag: ["Ingénieur logiciel", "Arrivé en stage, embauché à temps plein en août 2026. Pour mon projet de fin d’études, j’ai conçu et développé une plateforme de gestion commerciale\u00a0: clients, devis, factures et contrats au même endroit, avec une IA qui rédige des documents et lit ceux qui sont scannés, et des factures électroniques conformes à la norme européenne EN 16931. Je travaille maintenant sur plusieurs applications web en production avec Next.js, Node.js et PostgreSQL, des nouvelles fonctionnalités aux pipelines Jenkins et au déploiement sur K3s avec supervision."],
       cyber: ["Ingénieur logiciel", ""],
       mood: ["Développeur Full Stack", ""],
       esprit: ["Développeur Full Stack", ""],
@@ -218,7 +249,7 @@ const fr: Content = {
     allBadges: "Tous mes badges sur Credly",
     education: "Formation",
     languages: "Langues",
-    spoken: [["Arabe", "Langue maternelle"], ["Anglais", "Courant (B2)"], ["Français", "B2"]],
+    spoken: [["Arabe", "Langue maternelle"], ["Anglais", "Courant"], ["Français", "B2"]],
     degrees: ["Diplôme d’ingénieur", "Licence en génie informatique"],
     toolkit: "Je travaille aussi avec",
   },
@@ -267,6 +298,7 @@ const fr: Content = {
     title: "Réalisons-\u2060le ensemble\u00a0!",
     copy: "Copier l’adresse e-mail",
     copied: "Copié\u00a0!",
+    cv: ["Télécharger le CV", "../cv/Kebsi-Montassar-CV-fr.pdf"],
     thanks: "Merci de votre visite\u00a0! Restons connectés.",
     top: "Retour en haut",
   },
@@ -274,17 +306,17 @@ const fr: Content = {
 
 export const content: Record<Lang, Content> = { en, fr };
 
-type Project = { name: keyof Content["projects"]["descriptions"]; link: string };
+type Project = { name: keyof Content["projects"]["descriptions"]; link: string; slug?: Slug };
 
 // The first four get a card, the others a line in the index
 export const lead: Project[] = [
-  { name: "FileFlow", link: "https://github.com/KabsiMontassar/IFPP-Intelligent-File-Processing-Pipeline" },
-  { name: "InsightFlow", link: "https://github.com/KabsiMontassar/DSLM_Dashboard_for_Surveilling_Logs_-_Metrics" },
-  { name: "SecureFlow", link: "https://github.com/KabsiMontassar/ASeSt_Authentication_-_Security_Stack" },
+  { name: "FileFlow", slug: "fileflow", link: "https://github.com/KabsiMontassar/IFPP-Intelligent-File-Processing-Pipeline" },
+  { name: "InsightFlow", slug: "insightflow", link: "https://github.com/KabsiMontassar/DSLM_Dashboard_for_Surveilling_Logs_-_Metrics" },
+  { name: "SecureFlow", slug: "secureflow", link: "https://github.com/KabsiMontassar/ASeSt_Authentication_-_Security_Stack" },
   { name: "PhytoScan", link: "https://github.com/KabsiMontassar/Plant-Disease-Detection" },
 ];
 export const more: (Omit<Project, "link"> & { link?: string })[] = [
-  { name: "Verdeseeds", link: "https://github.com/ahmed-SIEM/SpringBack" },
+  { name: "Verdeseeds" },
   { name: "Valero", link: "https://kabsimontassar.github.io/Valero" },
   { name: "Greener" },
 ];
@@ -294,7 +326,7 @@ export const END = 48;
 export const jobs: { id: keyof Content["path"]["jobs"]; company: string; from: number; to: number; intern?: boolean }[] = [
   { id: "drag", company: "Drag & Code", from: 35, to: END },
   { id: "cyber", company: "CyberGenix", from: 29, to: 33, intern: true },
-  { id: "mood", company: "Mood and Food", from: 18, to: 25, intern: true },
+  { id: "mood", company: "Mood and Food", from: 19, to: 25, intern: true },
   { id: "esprit", company: "ESPRIT", from: 17, to: 19, intern: true },
   { id: "fidness", company: "FIDNESS", from: 1, to: 6, intern: true },
 ];

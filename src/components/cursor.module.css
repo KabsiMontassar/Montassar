@@ -1,0 +1,67 @@
+.cursor {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 100;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+:global(.pointing) .cursor {
+  visibility: visible;
+}
+
+.cursor i {
+  position: absolute;
+  inset: -8px auto auto -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 2px var(--paper);
+  transition: scale 0.15s var(--settle);
+}
+
+.cursor[data-down] i {
+  scale: 0.6;
+}
+
+.cursor span {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 0.35em 0.9em;
+  border-radius: 2em;
+  background: var(--signal);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.4;
+  transform-origin: 0 0;
+  transition:
+    opacity 0.15s,
+    scale 0.3s var(--arrive);
+}
+
+.cursor[data-on] span {
+  opacity: 1;
+  scale: 1;
+}
+
+.cursor[data-left] span {
+  left: auto;
+  right: 14px;
+  transform-origin: 100% 0;
+}
+
+.cursor[data-up] span {
+  top: auto;
+  bottom: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor * {
+    transition: none;
+  }
+}

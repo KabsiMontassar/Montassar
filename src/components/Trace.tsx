@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { Content } from "@/content";
+import type { Content, Lang } from "@/content";
 import { lead } from "@/content";
 import Card from "./Card";
 import { glide } from "./glide";
@@ -17,7 +17,7 @@ const WIDE = "(min-width: 768px)";
 const STILL = "(prefers-reduced-motion: reduce), (max-height: 499px), (min-width: 768px) and (max-height: 599px)";
 const clamp = gsap.utils.clamp(0, 1);
 
-export default function Trace({ t }: { t: Content }) {
+export default function Trace({ t, lang }: { t: Content; lang: Lang }) {
   const root = useRef<HTMLElement>(null);
   const time = useRef<HTMLParagraphElement>(null);
   const cards = useRef<HTMLDivElement>(null);
@@ -360,7 +360,7 @@ export default function Trace({ t }: { t: Content }) {
 
             <article {...panel("work")} className={`${css.project} ${css.dark}`}>
               <h2 className="sr-only">{projects.title}</h2>
-              <div ref={cards} className={css.inner}><Card t={projects} index={0} /></div>
+              <div ref={cards} className={css.inner}><Card t={projects} lang={lang} index={0} /></div>
             </article>
 
             <svg className={css.lines} aria-hidden>
@@ -374,7 +374,7 @@ export default function Trace({ t }: { t: Content }) {
           <div data-t="track" className={css.track}>
             <div data-t="slot" className={css.slot} />
             {lead.slice(1).map((p, i) => (
-              <article key={p.name} className={css.slot}><Card t={projects} index={i + 1} /></article>
+              <article key={p.name} className={css.slot}><Card t={projects} lang={lang} index={i + 1} /></article>
             ))}
           </div>
         </div>

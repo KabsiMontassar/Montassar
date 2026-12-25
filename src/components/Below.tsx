@@ -164,6 +164,8 @@ export default function Below({ t, lang }: { t: Content; lang: Lang }) {
         <h2 data-rise>{t.contact.title}</h2>
         <a ref={mail} className={css.mail} href={`mailto:${email}`}>{email}</a>
         <div className={css.links}>
+          {/* Relative to the page, so that it works under any base path */}
+          <a href={t.contact.cv[1]} download>{t.contact.cv[0]}</a>
           <CopyEmail label={t.contact.copy} copied={t.contact.copied} />
           <a href={github} target="_blank" rel="noreferrer">GitHub</a>
           <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
