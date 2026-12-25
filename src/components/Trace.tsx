@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Content, Lang } from "@/content";
 import { lead } from "@/content";
+import { leave, placeLeft } from "./Back";
 import Card from "./Card";
 import { glide } from "./glide";
 import Keywords, { SHARE } from "./Keywords";
@@ -45,6 +46,11 @@ export default function Trace({ t, lang }: { t: Content; lang: Lang }) {
     // An anchor in the address counts on arrival only, not after a reload or a change of layout
     const [nav] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
     let hash = nav?.type === "navigate" ? location.hash.slice(1) : "";
+    let left = placeLeft();
+    const goneTo = (e: MouseEvent) => {
+      if ((e.target as Element).closest("a[href*='/projects/'], a[href*='/toolbox']")) leave();
+    };
+    addEventListener("click", goneTo, true);
     const mm = gsap.matchMedia();
 
     // The story changes height with the layout. Remember what is being read below it, so turning a phone keeps the place.
@@ -197,6 +203,8 @@ export default function Trace({ t, lang }: { t: Content; lang: Lang }) {
         measure();
         if (still) {
           hash = "";
+          if (left !== undefined) window.scrollTo(0, left);
+          left = undefined;
           window.addEventListener("resize", measure);
           document.fonts.ready.then(measure);
           return () => window.removeEventListener("resize", measure);
@@ -257,12 +265,22 @@ export default function Trace({ t, lang }: { t: Content; lang: Lang }) {
           window.scrollTo(0, trigger.start + ((from + share * 2.4) / tl.duration()) * (trigger.end - trigger.start));
         };
         el.addEventListener("focusin", follow);
+        // Straight to the place the visitor left, without playing the story up to there
+        const comeBack = () => {
+          if (left === undefined) return;
+          window.scrollTo(0, left);
+          ScrollTrigger.update();
+          trigger.getTween()?.progress(1);
+        };
+        comeBack();
         let alive = true;
         document.fonts.ready.then(() => {
           if (!alive) return;
           ScrollTrigger.refresh();
           if (hash) document.getElementById(hash)?.scrollIntoView();
           hash = "";
+          comeBack();
+          left = undefined;
         });
 
         return () => {
@@ -281,6 +299,7 @@ export default function Trace({ t, lang }: { t: Content; lang: Lang }) {
     );
     return () => {
       removeEventListener("scroll", remember);
+      removeEventListener("click", goneTo, true);
       settle.kill();
       mm.revert();
     };

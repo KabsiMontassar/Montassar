@@ -175,7 +175,17 @@
   font-weight: 500;
   transition: background 0.3s var(--settle), color 0.3s var(--settle);
 }
+.links .send {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: #fff;
+}
 .links > :is(:hover, :focus-visible) {
+  background: var(--paper);
+  color: var(--ink);
+}
+.links .send:is(:hover, :focus-visible) {
+  border-color: var(--paper);
   background: var(--paper);
   color: var(--ink);
 }

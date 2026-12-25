@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Content, Lang } from "@/content";
 import { checkSignature, readToken, sampleSecret, sampleToken, subnet } from "@/tools";
+import Back from "./Back";
 import css from "./toolbox.module.css";
 
 function Token({ t, lang }: { t: Content["toolbox"]["token"]; lang: Lang }) {
@@ -37,7 +38,7 @@ function Token({ t, lang }: { t: Content["toolbox"]["token"]; lang: Lang }) {
         <label>{t.label}<textarea rows={6} aria-invalid={!read} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} /></label>
         <label>{t.secret}<input autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" value={secret} onChange={(e) => setSecret(e.target.value)} /></label>
       </div>
-      <div className={css.result}>
+      <div className={css.result} data-select>
         {/* Always there, so that screen readers announce what changes inside */}
         <div role="status">
           <p className={read && verdict ? css.good : ""}>
@@ -73,7 +74,7 @@ function Subnet({ t, lang }: { t: Content["toolbox"]["subnet"]; lang: Lang }) {
         <p>{t.text}</p>
         <label>{t.label}<input aria-invalid={!block} spellCheck={false} autoComplete="off" value={input} onChange={(e) => setInput(e.target.value)} /></label>
       </div>
-      <div className={css.result}>
+      <div className={css.result} data-select>
         <div role="status"><p>{block ? `${block.network} – ${block.broadcast ?? block.last}` : t.invalid}</p></div>
         {block && (
           <>
@@ -102,7 +103,7 @@ export default function Toolbox({ t, lang }: { t: Content["toolbox"]; lang: Lang
   return (
     <main className={css.page}>
       <nav>
-        <Link href={lang === "fr" ? "/fr" : "/"}>← {t.home}</Link>
+        <Back href={lang === "fr" ? "/fr" : "/"}>{t.home}</Back>
         <Link href={other === "fr" ? "/fr/toolbox" : "/toolbox"} hrefLang={other} lang={other} aria-label={other === "fr" ? "Français" : "English"}>
           {other.toUpperCase()}
         </Link>

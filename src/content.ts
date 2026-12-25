@@ -146,6 +146,7 @@ const en = {
   contact: {
     ask: "Have a project in mind?",
     title: "Let’s build it together!",
+    request: ["Project request", "Hello Montassar,\n\nMy project:\n\nMy timeline:\n\n"],
     copy: "Copy email address",
     copied: "Copied!",
     cv: ["Download CV", "cv/Kebsi-Montassar-CV.pdf"],
@@ -296,6 +297,7 @@ const fr: Content = {
   contact: {
     ask: "Un projet en tête\u00a0?",
     title: "Réalisons-\u2060le ensemble\u00a0!",
+    request: ["Demande de projet", "Bonjour Montassar,\n\nMon projet\u00a0:\n\nMes délais\u00a0:\n\n"],
     copy: "Copier l’adresse e-mail",
     copied: "Copié\u00a0!",
     cv: ["Télécharger le CV", "../cv/Kebsi-Montassar-CV-fr.pdf"],
